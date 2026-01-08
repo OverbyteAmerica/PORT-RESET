@@ -1,0 +1,126 @@
+/* RESET */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Geist', system-ui, sans-serif;
+}
+
+/* BACKGROUND */
+.arcade-bg {
+  background: radial-gradient(circle at top, #0b0b0b, #000);
+  color: #e6faff;
+  min-height: 100vh;
+}
+
+/* LAYOUT */
+.center-screen {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+/* TITLES */
+.arcade-title {
+  font-size: clamp(3rem, 7vw, 5rem);
+  letter-spacing: 0.25em;
+  text-shadow: 0 0 20px rgba(0,255,224,0.25);
+}
+
+.glitch {
+  color: #00FFE0;
+  animation: flicker 3s infinite;
+}
+
+@keyframes flicker {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* TEXT */
+.arcade-subhead {
+  max-width: 640px;
+  margin: 30px auto;
+  color: #b8cdd3;
+  line-height: 1.6;
+}
+
+/* BUTTONS */
+.button-row {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.arcade-btn {
+  padding: 14px 30px;
+  border: 2px solid #629FAD;
+  border-radius: 16px;
+  text-decoration: none;
+  color: #e6faff;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  transition: all 0.25s;
+}
+
+.arcade-btn:hover {
+  background: rgba(0,255,224,0.15);
+  box-shadow: 0 0 20px rgba(0,255,224,0.4);
+}
+
+/* PANELS */
+.panel-grid {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin: 50px auto;
+  max-width: 900px;
+}
+
+.arcade-panel {
+  padding: 30px;
+  border: 2px solid rgba(98,159,173,0.4);
+  border-radius: 20px;
+  text-decoration: none;
+  color: inherit;
+  background: linear-gradient(180deg, #050505, #0b0b0b);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.arcade-panel:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 30px rgba(0,255,224,0.35);
+}
+
+.arcade-panel span {
+  color: #00FFE0;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+}
+
+/* FOOTER LINKS */
+.back-link {
+  display: inline-block;
+  margin-top: 40px;
+  color: #629FAD;
+  text-decoration: none;
+}
+
+/* BIGFOOT */
+.bigfoot-wrap {
+  position: fixed;
+  bottom: 10px;
+  left: -200px;
+  width: 200px;
+  animation: walk 20s linear infinite;
+}
+
+.bigfoot {
+  width: 100%;
+}
+
+@keyframes walk {
+  to { left: 110%; }
+}

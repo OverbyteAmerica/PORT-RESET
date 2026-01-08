@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Equifax Breach Dashboard</title>
+  <link rel="stylesheet" href="../dashboards/dashboards.css"/>
+</head>
+<body>
+
+  <div class="header">
+    <h1>EQUIFAX</h1>
+    <p>After-Action Report — National Data Breach Event</p>
+  </div>
+
+  <div class="panel-grid">
+
+    <!-- Attack Overview -->
+    <div class="panel">
+      <h2>Attack Overview</h2>
+      <p>
+        Massive data breach resulting in exposure of personal data
+        for ~147 million individuals.
+      </p>
+      <p>
+        Attackers exploited an unpatched web application vulnerability,
+        maintained persistence, and exfiltrated data undetected.
+      </p>
+    </div>
+
+    <!-- Attack Vector -->
+    <div class="panel">
+      <h2>Primary Attack Vector</h2>
+      <p>
+        <strong>Apache Struts RCE (CVE-2017-5638)</strong>
+      </p>
+      <p>
+        Malicious HTTP headers allowed attackers to execute arbitrary
+        commands on vulnerable servers.
+      </p>
+      <p>
+        Patch available — not applied.
+      </p>
+    </div>
+
+    <!-- Kill Chain -->
+    <div class="panel">
+      <h2>Attack Kill Chain</h2>
+      <ul>
+        <li>Recon: Public-facing web apps identified</li>
+        <li>Initial Access: Apache Struts RCE exploit</li>
+        <li>Persistence: Web shells & cron jobs</li>
+        <li>Privilege Escalation: Credential reuse</li>
+        <li>Data Exfiltration: Encrypted outbound traffic</li>
+      </ul>
+    </div>
+
+    <!-- Network Failures -->
+    <div class="panel">
+      <h2>Network Failures</h2>
+      <p>Defensive breakdowns observed:</p>
+      <div class="heatmap">
+        <div class="heat-node high" title="No patching"></div>
+        <div class="heat-node high" title="Expired SSL certs"></div>
+        <div class="heat-node medium" title="Poor segmentation"></div>
+        <div class="heat-node high" title="No outbound monitoring"></div>
+        <div class="heat-node medium" title="Weak alerting"></div>
+      </div>
+    </div>
+
+    <!-- Data Exfiltration -->
+    <div class="panel">
+      <h2>Data Exfiltration</h2>
+      <p>
+        Data moved out slowly over encrypted channels to avoid detection.
+      </p>
+      <p>
+        No DLP controls. No TLS inspection. No alerts.
+      </p>
+      <p>
+        Breach persisted for months before discovery.
+      </p>
+    </div>
+
+    <!-- Defender Lessons -->
+    <div class="panel">
+      <h2>Defender Lessons</h2>
+      <ul>
+        <li>Patch management is mission-critical</li>
+        <li>Expired certificates blind defenders</li>
+        <li>Outbound traffic matters as much as inbound</li>
+        <li>Logs are useless if never reviewed</li>
+      </ul>
+    </div>
+
+    <!-- Arcade Mission Hook -->
+    <div class="panel">
+      <h2>Defender Challenge</h2>
+      <p>
+        Could you have stopped this?
+      </p>
+      <p>
+        Lab simulations will test:
+      </p>
+      <ul>
+        <li>Vulnerability scanning</li>
+        <li>Patch verification</li>
+        <li>Traffic inspection</li>
+        <li>Threat detection timing</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <a class="back-link" href="../case-studies.html">← Back to Case Studies</a>
+
+</body>
+</html>

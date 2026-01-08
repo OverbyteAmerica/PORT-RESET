@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Defenders — Boot Sequence</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/defenders-style.css">
+</head>
+
+<body>
+  <div class="screen terminal-screen">
+
+    <pre id="terminal"></pre>
+
+    <button id="continueBtn" class="arcade-button hidden">
+      ENTER SYSTEM
+    </button>
+
+  </div>
+
+<script>
+const lines = [
+  ">> BOOT SEQUENCE INITIATED...",
+  ">> MEMORY CHECK ........ OK",
+  ">> NETWORK INTERFACE .... OFFLINE",
+  "",
+  ">> SEARCHING FOR DEFENDER SIGNATURE...",
+  "",
+  ">> SIGNATURE FOUND",
+  ">> STATUS: DEGRADED BUT RECOVERABLE",
+  "",
+  ">> INITIALIZING SUPPORT PROCESS...",
+  "",
+  "COOKIE v0.9 // PARTIAL LOAD",
+  "",
+  "COOKIE: Hello.",
+  "COOKIE: If you're reading this, the system survived.",
+  "",
+  "COOKIE: You are operating inside a damaged defender node.",
+  "COOKIE: Most records were lost. Coordination failed.",
+  "",
+  "COOKIE: Your job is not to attack.",
+  "COOKIE: Your job is to rebuild.",
+  "",
+  "COOKIE: We start small. Identity. Tools. Discipline.",
+  "",
+  ">> DEFENDER MODE: ENABLED",
+  ">> NODE 0 ONLINE",
+  "",
+  "COOKIE: When you're ready, enter the system."
+];
+
+let index = 0;
+const terminal = document.getElementById("terminal");
+const btn = document.getElementById("continueBtn");
+
+function typeLine() {
+  if (index < lines.length) {
+    terminal.innerHTML += lines[index] + "\n";
+    index++;
+    setTimeout(typeLine, 350);
+  } else {
+    btn.classList.remove("hidden");
+  }
+}
+
+typeLine();
+
+btn.addEventListener("click", () => {
+  window.location.href = "dashboard.html";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 1 — Initialize the Network</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/defenders-style.css">
+</head>
+
+<body class="crt">
+
+  <main class="terminal-wrapper">
+
+    <!-- TERMINAL -->
+    <section class="terminal">
+
+      <h1 class="terminal-title">LAB 1 — INITIALIZATION</h1>
+
+      <div class="terminal-output">
+        <p>> Defender detected.</p>
+        <p>> Network uninitialized.</p>
+        <p>> Version control required.</p>
+        <br>
+        <p>> GitHub will act as your mission log.</p>
+        <p>> Every defender action is recorded.</p>
+        <br>
+        <p>> Initialize repository:</p>
+      </div>
+
+      <div class="terminal-input">
+        <span class="prompt">$</span>
+        <input id="commandInput" type="text" placeholder="type command..." autocomplete="off" />
+      </div>
+
+      <p id="commandFeedback" class="terminal-feedback"></p>
+
+      <button id="commitBtn" class="commit-btn" disabled>
+        COMMIT COMPLETE
+      </button>
+
+    </section>
+
+    <!-- COOKIE TERMINAL BOX -->
+    <section class="cookie-terminal">
+      <img
+        src="../assets/bone.svg"
+        alt="Cookie Helper"
+        id="cookieIcon"
+        class="cookie-icon"
+      />
+      <div id="cookieText" class="cookie-text">
+        Cookie online. Click the bone for assistance.
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const input = document.getElementById("commandInput");
+    const feedback = document.getElementById("commandFeedback");
+    const commitBtn = document.getElementById("commitBtn");
+    const cookieIcon = document.getElementById("cookieIcon");
+    const cookieText = document.getElementById("cookieText");
+
+    input.addEventListener("input", () => {
+      if (input.value.trim() === "git init") {
+        feedback.textContent = "✓ Repository initialized.";
+        feedback.classList.add("success");
+        commitBtn.disabled = false;
+      } else {
+        feedback.textContent = "";
+        commitBtn.disabled = true;
+      }
+    });
+
+    commitBtn.addEventListener("click", () => {
+      localStorage.setItem("lab1Complete", "true");
+      window.location.href = "../dashboard.html";
+    });
+
+    cookieIcon.addEventListener("click", () => {
+      cookieText.textContent =
+        "Cookie: GitHub lets defenders rewind mistakes. Every commit is a restore point.";
+    });
+  </script>
+
+</body>
+</html>
+

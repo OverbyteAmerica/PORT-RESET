@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fulton County Dashboard</title>
+  <link rel="stylesheet" href="../dashboards/dashboards.css"/>
+</head>
+<body>
+
+  <div class="header">
+    <h1>FULTON COUNTY</h1>
+    <p>Incident Response Dashboard — Network Threat Status</p>
+  </div>
+
+  <div class="panel-grid">
+
+    <!-- Threat Intel -->
+    <div class="panel">
+      <h2>Threat Intel</h2>
+      <p>Active intrusion sources detected:</p>
+      <div class="heatmap">
+        <div class="heat-node low"></div>
+        <div class="heat-node medium"></div>
+        <div class="heat-node high"></div>
+        <div class="heat-node medium"></div>
+        <div class="heat-node low"></div>
+      </div>
+    </div>
+
+    <!-- Mission Logs -->
+    <div class="panel">
+      <h2>Mission Logs</h2>
+      <p>Recent incident timestamps:</p>
+      <ul>
+        <li>2025-12-18 14:32 UTC — Malware detected</li>
+        <li>2025-12-18 15:10 UTC — Suspicious login</li>
+        <li>2025-12-18 16:45 UTC — Phishing attempt blocked</li>
+      </ul>
+    </div>
+
+    <!-- Network Status -->
+    <div class="panel">
+      <h2>Network Status</h2>
+      <p>Firewall integrity & uptime:</p>
+      <div class="heatmap">
+        <div class="heat-node low"></div>
+        <div class="heat-node low"></div>
+        <div class="heat-node medium"></div>
+        <div class="heat-node low"></div>
+        <div class="heat-node low"></div>
+      </div>
+    </div>
+
+    <!-- Resource Usage -->
+    <div class="panel">
+      <h2>Resource Usage</h2>
+      <p>Servers & manpower allocation:</p>
+      <div class="heatmap">
+        <div class="heat-node medium"></div>
+        <div class="heat-node medium"></div>
+        <div class="heat-node low"></div>
+        <div class="heat-node high"></div>
+        <div class="heat-node medium"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <a class="back-link" href="../case-studies.html">← Back to Case Studies</a>
+
+</body>
+</html>

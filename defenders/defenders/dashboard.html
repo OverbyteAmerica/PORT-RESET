@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Defenders Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/defenders-style.css">
+</head>
+
+<body class="crt">
+
+<div class="screen">
+  <h1>DEFENDERS NODE</h1>
+  <p class="subtext">Select a mission</p>
+
+  <div class="lab-grid">
+    <div class="lab-node unlocked" onclick="location.href='labs/lab1.html'">
+      <strong>LAB 1</strong>
+      <small>System Memory</small>
+    </div>
+
+    <div class="lab-node locked" id="lab2" onclick="location.href='lab2.html'">
+      <strong>LAB 2</strong>
+      <small>Network Recon</small>
+    </div>
+
+    <div class="lab-node locked">
+      <strong>LAB 3</strong>
+      <small>Threat Analysis</small>
+    </div>
+  </div>
+</div>
+
+<!-- COOKIE -->
+<img id="cookie-bone" src="assets/bone.svg" alt="Cookie Helper">
+<div id="cookie-hint"></div>
+
+<!-- TOAST -->
+<div id="toast">SYSTEM MEMORY UPDATED</div>
+
+<script>
+  const lab2 = document.getElementById("lab2");
+  const toast = document.getElementById("toast");
+
+  if (localStorage.getItem("lab1Complete") === "true") {
+    lab2.classList.remove("locked");
+    lab2.classList.add("unlocked", "pulse");
+
+    toast.style.display = "block";
+    setTimeout(() => toast.style.display = "none", 3000);
+  }
+
+  document.getElementById("cookie-bone").onclick = () => {
+    document.getElementById("cookie-hint").textContent =
+      localStorage.getItem("lab1Complete")
+        ? "COOKIE: New node unlocked. Recon is next."
+        : "COOKIE: Complete Lab 1 to unlock the network.";
+    document.getElementById("cookie-hint").style.display = "block";
+    setTimeout(() => {
+      document.getElementById("cookie-hint").style.display = "none";
+    }, 5000);
+  };
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const lab2 = document.getElementById("lab2");
+
+    if (localStorage.getItem("lab1Complete") === "true") {
+      lab2.classList.remove("locked");
+      lab2.classList.add("unlocked");
+      lab2.setAttribute("href", "lab2.html");
+    }
+  });
+</script>
+
+</body>
+</html>
+
